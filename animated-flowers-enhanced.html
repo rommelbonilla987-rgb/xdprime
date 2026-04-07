@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Flowers</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: black;
+            animation: stars 50s linear infinite;
+        }
+
+        @keyframes stars {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 500px; }
+        }
+
+        .flower {
+            position: absolute;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .petal {
+            width: 20px;
+            height: 40px;
+            background: pink;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .stem {
+            width: 5px;
+            height: 100px;
+            background: green;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            clip-path: polygon(50% 0%, 100% 100%, 0 100%);
+            animation: floatHeart 2s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="flower" style="left: 30%; top: 50%;">
+        <div class="petal"></div>
+        <div class="petal" style="transform: rotate(90deg);"></div>
+        <div class="petal" style="transform: rotate(180deg);"></div>
+        <div class="petal" style="transform: rotate(270deg);"></div>
+        <div class="stem"></div>
+    </div>
+    <div class="heart" style="left: 40%; top: 20%;animation-delay: 0s;"></div>
+    <div class="heart" style="left: 60%; top: 30%;animation-delay: 1s;"></div>
+    <div class="heart" style="left: 20%; top: 10%;animation-delay: 2s;"></div>
+    <script>
+        // Code to dynamically create flowers and hearts can be added here.
+    </script>
+</body>
+</html>
